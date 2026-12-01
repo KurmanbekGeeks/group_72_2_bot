@@ -1,10 +1,11 @@
 import asyncio
 import logging
-from handlers import commands, echo
+from handlers import commands, echo, fsm_add_products
 from config import bot, dp
 
 
 dp.include_router(router=commands.router_commands)
+dp.include_router(router=fsm_add_products.router_fsm)
 
 # Эхо
 dp.include_router(router=echo.router_echo)
