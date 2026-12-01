@@ -1,40 +1,15 @@
-from aiogram import Bot, Dispatcher, Router, F
-from aiogram.types import Message, FSInputFile
-from aiogram.filters import Command
 import asyncio
 import logging
-from decouple import config
-
-token_bot = config("TOKEN")
-
-bot = Bot(token=token_bot)
-
-router = Router()
-# =============== Обработчики ===============
-
-@router.message(Command('start'))
-async def start_handler(message: Message):
-    await message.answer('Привет. Что хотел ?')
+from handlers import commands, echo
+from config import bot, dp
 
 
-@router.message(F.text == 'привет')
-async def hello_handler(message: Message):
-    await message.answer(f'Привет. Твой телеграм ID - {message.from_user.id}')
+dp.include_router(router=commands.router_commands)
 
+# Эхо
+dp.include_router(router=echo.router_echo)
 
-@router.message(Command('mem'))
-async def mem_handler(message: Message):
-    photo = FSInputFile('media/image.png')
-    await message.answer_photo(photo=photo, caption='описание')
-
-    await bot.send_message(chat_id=995712956, text='Кто-то нажал на /mem')
-
-# =============== Запуск кода ===============
-async def main():
-    dp = Dispatcher()
-    dp.include_router(router=router)
-    await dp.start_polling(bot)
 
 if __name__ == '__main__':
     logging.basicConfig(level=logging.INFO)
-    asyncio.run(main())
+    asyncio.run(dp.start_polling(bot))
