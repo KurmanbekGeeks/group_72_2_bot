@@ -1,0 +1,25 @@
+-- database: ./bot.db
+
+SELECT * FROM products;
+
+
+SELECT name, price, category, description, products.product_id 
+FROM products
+INNER JOIN products_detail on products.product_id = products_detail.product_id;
+
+
+
+SELECT *
+FROM products
+LEFT JOIN products_detail on products.product_id = products_detail.product_id;
+
+
+SELECT *
+FROM products
+RIGHT JOIN products_detail on products.product_id = products_detail.product_id;
+
+
+SELECT *
+FROM products
+FULL JOIN products_detail on products.product_id = products_detail.product_id;
+
