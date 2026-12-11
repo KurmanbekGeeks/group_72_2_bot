@@ -20,7 +20,7 @@ table_products_detail = """
     )
 """
 
-insert_product_detail = "INSERT INTO products_detail (category, description, product_id) VALUES (?, ?, ?)"
+insert_product_detail = 'INSERT INTO products_detail (category, description, product_id) VALUES (?, ?, ?)'
 
 
 get_products = """
@@ -29,3 +29,4 @@ FROM products pr
 INNER JOIN products_detail prd on pr.product_id = prd.product_id;
 """
 
+update_product = 'UPDATE {table} SET {field} = ? WHERE product_id = ?'

@@ -46,6 +46,6 @@ async def edit_save(message: Message, state: FSMContext):
         await message.answer('Цена должна быть числом. Попробуйте еще раз')
         return
     else:
-        # сохранение в бд
+        await db.update_product_db(field=data['field'], value=message.text, product_id=data['product_id'])
         await message.answer('товар обновлен')
         await state.clear()
